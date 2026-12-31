@@ -1,0 +1,231 @@
+apiVersion: v1
+items:
+- apiVersion: build.openshift.io/v1
+  kind: BuildConfig
+  metadata:
+    annotations:
+      openshift.io/generated-by: OpenShiftNewApp
+    creationTimestamp: "2026-12-31T15:15:08Z"
+    generation: 2
+    labels:
+      app: s2i-node-demo
+      app.kubernetes.io/component: s2i-node-demo
+      app.kubernetes.io/instance: s2i-node-demo
+    name: s2i-node-demo
+    namespace: deepakshaw-4799-dev
+    resourceVersion: "6628367937"
+    uid: a5dd731e-1bc0-4e12-b01d-927070366b33
+  spec:
+    failedBuildsHistoryLimit: 5
+    nodeSelector: null
+    output:
+      to:
+        kind: ImageStreamTag
+        name: s2i-node-demo:latest
+    postCommit: {}
+    resources: {}
+    runPolicy: Serial
+    source:
+      git:
+        uri: https://github.com/Deepaksshaw/devops-multi-arch-ci.git
+      type: Git
+    strategy:
+      sourceStrategy:
+        from:
+          kind: ImageStreamTag
+          name: nodejs:20-ubi9
+          namespace: openshift
+      type: Source
+    successfulBuildsHistoryLimit: 5
+    triggers:
+    - github:
+        secret: 2OBf8fYjAaSNTCyyVfG9
+      type: GitHub
+    - generic:
+        secret: u4Bw8mJ-iYKt_R3lofix
+      type: Generic
+    - type: ConfigChange
+    - imageChange: {}
+      type: ImageChange
+  status:
+    imageChangeTriggers:
+    - from:
+        name: nodejs:20-ubi9
+        namespace: openshift
+      lastTriggerTime: "2026-12-31T15:15:08Z"
+      lastTriggeredImageID: image-registry.openshift-image-registry.svc:5000/openshift/nodejs@sha256:bc866cae0a2bb8c9a7508ddc6bdb67b7c503b672b9f74aa8c30b0e2532bc52b7
+    lastVersion: 1
+- apiVersion: image.openshift.io/v1
+  kind: ImageStream
+  metadata:
+    annotations:
+      openshift.io/generated-by: OpenShiftNewApp
+    creationTimestamp: "2026-12-31T15:15:07Z"
+    generation: 1
+    labels:
+      app: s2i-node-demo
+      app.kubernetes.io/component: s2i-node-demo
+      app.kubernetes.io/instance: s2i-node-demo
+    name: s2i-node-demo
+    namespace: deepakshaw-4799-dev
+    resourceVersion: "6628370514"
+    uid: 7c931d20-a40b-4201-95cb-b4a90a506a6f
+  spec:
+    lookupPolicy:
+      local: false
+  status:
+    dockerImageRepository: image-registry.openshift-image-registry.svc:5000/deepakshaw-4799-dev/s2i-node-demo
+    publicDockerImageRepository: default-route-openshift-image-registry.apps.rm2.thpm.p1.openshiftapps.com/deepakshaw-4799-dev/s2i-node-demo
+    tags:
+    - items:
+      - created: "2026-12-31T15:15:54Z"
+        dockerImageReference: image-registry.openshift-image-registry.svc:5000/deepakshaw-4799-dev/s2i-node-demo@sha256:b238ead877c6da584269b19aaadb4dba976830b6ad8a32707bb503729ee7f4e4
+        generation: 1
+        image: sha256:b238ead877c6da584269b19aaadb4dba976830b6ad8a32707bb503729ee7f4e4
+      tag: latest
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+      image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"s2i-node-demo:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"s2i-node-demo\")].image"}]'
+      openshift.io/generated-by: OpenShiftNewApp
+    creationTimestamp: "2026-12-31T15:15:08Z"
+    generation: 3
+    labels:
+      app: s2i-node-demo
+      app.kubernetes.io/component: s2i-node-demo
+      app.kubernetes.io/instance: s2i-node-demo
+    name: s2i-node-demo
+    namespace: deepakshaw-4799-dev
+    resourceVersion: "6628376843"
+    uid: a7baeade-85cb-406b-98c7-a255f2dc2a8b
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        deployment: s2i-node-demo
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          openshift.io/generated-by: OpenShiftNewApp
+        labels:
+          deployment: s2i-node-demo
+      spec:
+        containers:
+        - env:
+          - name: PORT
+            value: "8080"
+          image: image-registry.openshift-image-registry.svc:5000/deepakshaw-4799-dev/s2i-node-demo@sha256:b238ead877c6da584269b19aaadb4dba976830b6ad8a32707bb503729ee7f4e4
+          imagePullPolicy: IfNotPresent
+          name: s2i-node-demo
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-31T15:16:01Z"
+      lastUpdateTime: "2026-12-31T15:16:01Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-31T15:15:08Z"
+      lastUpdateTime: "2026-12-31T15:17:42Z"
+      message: ReplicaSet "s2i-node-demo-b8fb96bb7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      openshift.io/generated-by: OpenShiftNewApp
+    creationTimestamp: "2026-12-31T15:15:08Z"
+    labels:
+      app: s2i-node-demo
+      app.kubernetes.io/component: s2i-node-demo
+      app.kubernetes.io/instance: s2i-node-demo
+    name: s2i-node-demo
+    namespace: deepakshaw-4799-dev
+    resourceVersion: "6628367995"
+    uid: 2404b02e-83e8-4787-a156-dc4a4548f47b
+  spec:
+    clusterIP: 172.30.81.111
+    clusterIPs:
+    - 172.30.81.111
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: 8080-tcp
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      deployment: s2i-node-demo
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      openshift.io/host.generated: "true"
+    creationTimestamp: "2026-12-31T15:16:23Z"
+    generation: 1
+    labels:
+      app: s2i-node-demo
+      app.kubernetes.io/component: s2i-node-demo
+      app.kubernetes.io/instance: s2i-node-demo
+    name: s2i-node-demo
+    namespace: deepakshaw-4799-dev
+    resourceVersion: "6628372349"
+    uid: a19d90b1-54d0-4050-b9a5-d72bb3f6f0b8
+  spec:
+    host: s2i-node-demo-deepakshaw-4799-dev.apps.rm2.thpm.p1.openshiftapps.com
+    port:
+      targetPort: 8080-tcp
+    tls:
+      termination: edge
+    to:
+      kind: Service
+      name: s2i-node-demo
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: "2026-12-31T15:16:23Z"
+        status: "True"
+        type: Admitted
+      host: s2i-node-demo-deepakshaw-4799-dev.apps.rm2.thpm.p1.openshiftapps.com
+      routerCanonicalHostname: router-default.apps.rm2.thpm.p1.openshiftapps.com
+      routerName: default
+      wildcardPolicy: None
+kind: List
+metadata:
+  resourceVersion: ""
